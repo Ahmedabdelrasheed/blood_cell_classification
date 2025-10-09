@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}Blood Cell Classification - Home{% endblock %}
+
+{% block content %}
+<div class="hero-section bg-gradient-primary text-white py-5">
+    <div class="container text-center">
+        <h1 class="display-4 mb-4">
+            <i class="fas fa-microscope me-3"></i>
+            Blood Cell Classification System
+        </h1>
+        <p class="lead mb-4">
+            Upload a blood cell image and get instant classification with 94.92% accuracy
+        </p>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-lg">
+                    <div class="card-body p-4">
+                        <h5 class="card-title mb-4">
+                            <i class="fas fa-upload me-2"></i>
+                            Upload Blood Cell Image
+                        </h5>
+                        
+                        <!-- Upload Form -->
+                        <form id="uploadForm" enctype="multipart/form-data">
+                            <div class="mb-4">
+                                <input type="file" class="form-control" id="imageFile" name="file" 
+                                       accept="image/*" required>
+                                <div class="form-text">
+                                    Supported formats: JPG, PNG, GIF, BMP (Max 16MB)
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg" id="predictBtn">
+                                <i class="fas fa-search me-2"></i>
+                                Classify Blood Cell
+                            </button>
+                        </form>
+                        
+                        <!-- Loading Spinner -->
+                        <div id="loadingSpinner" class="text-center mt-4" style="display: none;">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Analyzing image...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Results Section -->
+<div id="resultsSection" class="container mt-5" style="display: none;">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-image me-2"></i>
+                        Uploaded Image
+                    </h5>
+                </div>
+                <div class="card-body text-center">
+                    <img id="uploadedImage" class="img-fluid rounded" alt="Uploaded blood cell">
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Classification Results
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <h4 id="predictedClass" class="text-primary"></h4>
+                        <div class="progress mb-2" style="height: 25px;">
+                            <div id="confidenceBar" class="progress-bar" role="progressbar" style="width: 0%">
+                                <span id="confidenceText">0%</span>
+                            </div>
+                        </div>
+                        <small class="text-muted">Confidence Level</small>
+                    </div>
+                    
+                    <h6 class="mb-3">All Class Probabilities:</h6>
+                    <div id="allProbabilities"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-4">
+        <button class="btn btn-outline-primary" onclick="resetForm()">
+            <i class="fas fa-redo me-2"></i>
+            Upload Another Image
+        </button>
+    </div>
+</div>
+
+<!-- Blood Cell Types Info -->
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <h3 class="text-center mb-4">
+                <i class="fas fa-info-circle me-2"></i>
+                Supported Blood Cell Types
+            </h3>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-circle text-danger fa-2x mb-2"></i>
+                    <h6 class="card-title">Basophil</h6>
+                    <small class="text-muted">Allergic reactions</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-circle text-warning fa-2x mb-2"></i>
+                    <h6 class="card-title">Eosinophil</h6>
+                    <small class="text-muted">Parasite defense</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-circle text-info fa-2x mb-2"></i>
+                    <h6 class="card-title">Erythroblast</h6>
+                    <small class="text-muted">Red blood cell precursor</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-circle text-secondary fa-2x mb-2"></i>
+                    <h6 class="card-title">IG</h6>
+                    <small class="text-muted">Immature granulocyte</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-circle text-success fa-2x mb-2"></i>
+                    <h6 class="card-title">Lymphocyte</h6>
+                    <small class="text-muted">Immune system</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-circle text-primary fa-2x mb-2"></i>
+                    <h6 class="card-title">Monocyte</h6>
+                    <small class="text-muted">Phagocytosis</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-circle text-dark fa-2x mb-2"></i>
+                    <h6 class="card-title">Neutrophil</h6>
+                    <small class="text-muted">Bacterial infection</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-circle text-muted fa-2x mb-2"></i>
+                    <h6 class="card-title">Platelet</h6>
+                    <small class="text-muted">Blood clotting</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

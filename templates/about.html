@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}About - Blood Cell Classification{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        About Blood Cell Classification System
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5 class="text-primary">System Overview</h5>
+                            <p>
+                                This web application uses a Convolutional Neural Network (CNN) to classify 
+                                blood cell images into 8 different categories with high accuracy. The system 
+                                is designed to assist medical professionals and researchers in blood cell 
+                                identification and analysis.
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="text-primary">Model Performance</h5>
+                            <div class="alert alert-success">
+                                <strong>Test Accuracy: 94.92%</strong><br>
+                                <small>Based on comprehensive testing with diverse blood cell images</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5 class="text-primary mb-3">Supported Blood Cell Types</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <strong>Basophil</strong>
+                                    <span class="badge bg-danger rounded-pill">1,218 images</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <strong>Eosinophil</strong>
+                                    <span class="badge bg-warning rounded-pill">3,117 images</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <strong>Erythroblast</strong>
+                                    <span class="badge bg-info rounded-pill">1,551 images</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <strong>IG (Immature Granulocyte)</strong>
+                                    <span class="badge bg-secondary rounded-pill">2,895 images</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <strong>Lymphocyte</strong>
+                                    <span class="badge bg-success rounded-pill">1,214 images</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <strong>Monocyte</strong>
+                                    <span class="badge bg-primary rounded-pill">1,420 images</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <strong>Neutrophil</strong>
+                                    <span class="badge bg-dark rounded-pill">3,329 images</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <strong>Platelet</strong>
+                                    <span class="badge bg-muted rounded-pill">2,348 images</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h5 class="text-primary mt-4 mb-3">Technical Details</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Model Architecture</h6>
+                            <ul>
+                                <li>3 Convolutional Layers (32, 64, 128 filters)</li>
+                                <li>Max Pooling after each conv layer</li>
+                                <li>Dropout regularization (0.3)</li>
+                                <li>2 Fully Connected Layers (256, 8)</li>
+                                <li>ReLU activation functions</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Training Details</h6>
+                            <ul>
+                                <li>Framework: PyTorch</li>
+                                <li>Optimizer: Adam (lr=0.001)</li>
+                                <li>Loss Function: CrossEntropyLoss</li>
+                                <li>Epochs: 10</li>
+                                <li>Batch Size: 32</li>
+                                <li>Image Size: 128x128 pixels</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h5 class="text-primary mt-4 mb-3">Dataset Information</h5>
+                    <div class="alert alert-info">
+                        <strong>Total Dataset Size:</strong> 17,092 blood cell images<br>
+                        <strong>Training Set:</strong> 13,671 images (80%)<br>
+                        <strong>Test Set:</strong> 3,421 images (20%)<br>
+                        <strong>Image Format:</strong> JPG files with RGB channels
+                    </div>
+
+                    <h5 class="text-primary mt-4 mb-3">How to Use</h5>
+                    <ol>
+                        <li>Click on "Choose File" to select a blood cell image</li>
+                        <li>Supported formats: JPG, PNG, GIF, BMP (max 16MB)</li>
+                        <li>Click "Classify Blood Cell" to analyze the image</li>
+                        <li>View the predicted class and confidence level</li>
+                        <li>See probability scores for all 8 blood cell types</li>
+                    </ol>
+
+                    <div class="alert alert-warning mt-4">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Disclaimer:</strong> This system is for educational and research purposes only. 
+                        It should not be used as a substitute for professional medical diagnosis or treatment.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
