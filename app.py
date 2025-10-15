@@ -58,7 +58,7 @@ class_names = {
 def load_model():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = CNN_Model(num_classes=8)
-    model.load_state_dict(torch.load('cnn_model.pth', map_location=device))
+    model.load_state_dict(torch.load('C:/Users/Deeplearning/Downloads/project_blood/cnn_model.pth', map_location=device))
     model.eval()
     return model, device
 
